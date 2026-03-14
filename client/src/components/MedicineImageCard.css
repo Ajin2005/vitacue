@@ -1,0 +1,301 @@
+/* ── Medicine Image Card (Prescription Scanner) ── */
+.med-image-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.25rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.med-image-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.med-image-card-header h4 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--gray-800);
+    font-weight: 700;
+}
+
+.med-image-card-header .med-dosage-pill {
+    background: rgba(234, 101, 72, 0.1);
+    color: var(--primary);
+    padding: 0.2rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.med-images-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.med-image-slot {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    aspect-ratio: 1;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.med-image-slot:hover {
+    border-color: var(--primary);
+    transform: scale(1.04);
+    box-shadow: 0 6px 20px rgba(234, 101, 72, 0.2);
+}
+
+.med-image-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 0.6rem;
+    background: white;
+}
+
+.med-image-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.75));
+    color: white;
+    font-size: 0.7rem;
+    padding: 1.5rem 0.5rem 0.45rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 700;
+}
+
+.med-image-source {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.8rem;
+    font-size: 0.7rem;
+    color: var(--gray-500);
+}
+
+.med-image-source .source-badge {
+    background: #eef2ff;
+    color: #4f46e5;
+    padding: 0.15rem 0.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.65rem;
+}
+
+.no-image-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    color: var(--gray-400);
+    font-size: 0.8rem;
+    text-align: center;
+    gap: 0.3rem;
+    background: #f8fafc;
+}
+
+.no-image-placeholder svg {
+    font-size: 1.5rem;
+    opacity: 0.5;
+}
+
+/* ── Lightbox overlay for enlarged view ── */
+.med-image-lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.88);
+    backdrop-filter: blur(10px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+    animation: lbFadeIn 0.25s ease;
+    cursor: pointer;
+    padding: 2rem;
+}
+
+@keyframes lbFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.med-image-lightbox img {
+    max-width: 85vw;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 14px;
+    box-shadow: 0 0 60px rgba(0,0,0,0.5);
+    background: white;
+    padding: 1rem;
+}
+
+.lightbox-caption {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 0.95rem;
+    background: rgba(0,0,0,0.65);
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+/* ══════════════════════════════════════════
+   Dashboard Medicine Gallery — Improved
+   ══════════════════════════════════════════ */
+.medicine-gallery-section {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+.medicine-gallery-section h2 {
+    margin-bottom: 0.25rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gray-900);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.25rem;
+}
+
+.gallery-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gallery-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.gallery-card-images {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    background: #f1f5f9;
+    padding: 3px;
+}
+
+.gallery-card-images .gallery-img-slot {
+    aspect-ratio: 1;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.gallery-img-slot:hover {
+    opacity: 0.85;
+    transform: scale(1.03);
+}
+
+.gallery-img-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 0.5rem;
+    background: white;
+}
+
+.gallery-img-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.65));
+    color: white;
+    font-size: 0.6rem;
+    padding: 1rem 0.3rem 0.3rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-weight: 700;
+}
+
+.gallery-card-info {
+    padding: 1rem 1.2rem;
+}
+
+.gallery-card-info h4 {
+    margin: 0 0 0.3rem;
+    font-size: 1.1rem;
+    color: var(--gray-800);
+    font-weight: 700;
+}
+
+.gallery-card-info .gallery-dosage {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.gallery-card-info .gallery-source {
+    margin-top: 0.5rem;
+    font-size: 0.72rem;
+    color: var(--gray-500);
+    background: #f0f0f5;
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 50px;
+}
+
+/* ── Responsive adjustments ── */
+@media (max-width: 768px) {
+    .med-images-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .med-image-lightbox img {
+        max-width: 95vw;
+        max-height: 75vh;
+        padding: 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .med-images-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

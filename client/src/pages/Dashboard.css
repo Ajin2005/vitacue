@@ -1,0 +1,499 @@
+.dashboard {
+    padding: 0;
+    position: relative;
+}
+
+/* ── Dashboard Warning Banners ── */
+.dashboard-warnings {
+    margin-bottom: 1rem;
+    animation: fadeIn 0.3s ease;
+}
+
+.dash-warn-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--gray-800);
+}
+
+.dashboard-warnings .alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.85rem 1.1rem;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+    line-height: 1.4;
+}
+
+.dashboard-warnings .alert svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.dashboard-warnings .alert-danger {
+    background: var(--danger-bg);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    color: #991b1b;
+}
+
+.dashboard-warnings .alert-warning {
+    background: var(--warning-bg);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    color: #92400e;
+}
+
+.dashboard::before {
+    content: '';
+    position: fixed;
+    top: 50%;
+    left: calc(260px + 50%); /* offset for sidebar */
+    transform: translate(-50%, -50%);
+    width: 420px;
+    height: 420px;
+    background-image: url('../assets/logo.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.stats-row {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.stat-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--gray-100);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.stat-score {
+    flex-direction: column;
+}
+
+.stat-ring {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+
+.stat-ring svg {
+    width: 100%;
+    height: 100%;
+}
+
+.ring-value {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--gray-800);
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--gray-500);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.quick-actions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.action-card {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(6, 182, 212, 0.05));
+    border: 1.5px dashed var(--primary-light);
+    border-radius: var(--radius-lg);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+.action-card:hover {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.15), rgba(6, 182, 212, 0.1));
+    transform: translateY(-2px);
+    color: var(--primary-dark);
+}
+
+.action-icon {
+    font-size: 1.2rem;
+}
+
+.today-section h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 1rem;
+}
+
+.time-slots {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.time-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--gray-600);
+    margin-bottom: 0.5rem;
+}
+
+.dose-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.dose-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem !important;
+}
+
+.dose-card.taken {
+    opacity: 0.7;
+    border-left: 4px solid var(--success);
+}
+
+.dose-card.missed {
+    opacity: 0.7;
+    border-left: 4px solid var(--danger);
+}
+
+.dose-card.pending {
+    border-left: 4px solid var(--primary);
+}
+
+.dose-image-wrapper {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    border: 2px solid #e2e8f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    margin-right: 0.75rem;
+    overflow: hidden;
+}
+
+.dose-card-image {
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
+}
+
+.dose-info {
+    flex: 1;
+}
+
+.dose-info h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gray-800);
+}
+
+.dose-detail {
+    font-size: 0.85rem;
+    color: var(--gray-500);
+}
+
+.dose-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin-top: 0.35rem;
+}
+
+.dose-time-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: rgba(234, 101, 72, 0.1);
+    padding: 0.15rem 0.6rem;
+    border-radius: 50px;
+    width: fit-content;
+    box-shadow: 0 1px 2px rgba(234, 101, 72, 0.05);
+}
+
+.dose-time-tag svg {
+    font-size: 0.8rem;
+}
+
+.dose-actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.loading-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 60vh;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--gray-200);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.refill-alert-section {
+    margin-bottom: 1.5rem;
+}
+
+/* ── Active Medicines Section ── */
+.active-meds-section {
+    margin-bottom: 1.5rem;
+}
+
+.active-meds-section h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 1rem;
+}
+
+.active-meds-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.active-med-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem !important;
+    gap: 1rem;
+    border-left: 4px solid var(--success);
+}
+
+.active-med-image-wrapper {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.active-med-image {
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
+}
+
+.active-med-info {
+    flex: 1;
+}
+
+.active-med-info h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gray-800);
+    margin: 0;
+}
+
+.btn-stop {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(239, 68, 68, 0.08);
+    color: var(--danger);
+    border: 1.5px solid rgba(239, 68, 68, 0.2);
+    border-radius: var(--radius);
+    padding: 0.4rem 0.85rem;
+    font-weight: 600;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-stop:hover {
+    background: var(--danger);
+    color: white;
+    border-color: var(--danger);
+}
+
+/* ── Previous Medicines History ── */
+.history-section {
+    margin-top: 2rem;
+}
+
+.history-section h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 0.25rem;
+}
+
+.history-subtitle {
+    color: var(--gray-500);
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+}
+
+.history-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.history-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem !important;
+    border-left: 4px solid var(--gray-300);
+    opacity: 0.85;
+    transition: var(--transition);
+}
+
+.history-card:hover {
+    opacity: 1;
+    transform: translateX(2px);
+}
+
+.history-card-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.history-pill-icon {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.history-med-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gray-800);
+    margin: 0;
+}
+
+.history-dosage {
+    font-size: 0.85rem;
+    color: var(--gray-500);
+    margin: 0;
+}
+
+.history-card-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-align: right;
+}
+
+.history-dates {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.history-date-range {
+    font-size: 0.8rem;
+    color: var(--gray-600);
+    font-weight: 500;
+}
+
+.history-duration {
+    font-size: 0.75rem;
+    color: var(--gray-400);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.badge-warning {
+    background: var(--warning-bg);
+    color: #92400e;
+    padding: 0.25rem 0.65rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.badge-success {
+    background: var(--success-bg);
+    color: #065f46;
+    padding: 0.25rem 0.65rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .stats-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .quick-actions {
+        flex-direction: column;
+    }
+}

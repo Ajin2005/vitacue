@@ -1,0 +1,132 @@
+.alarm-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(10px);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.alarm-modal {
+    background: white;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    position: relative;
+    border: 4px solid var(--danger);
+    overflow: hidden;
+    animation: slideUpModal 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.pulse-ring {
+    animation: panicPulse 2s infinite;
+}
+
+@keyframes panicPulse {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
+    70% { box-shadow: 0 0 0 20px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.alarm-header h2 {
+    color: var(--danger);
+    font-size: 1.6rem;
+    margin-top: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.alarm-icon {
+    font-size: 4rem;
+    color: var(--danger);
+}
+
+.pulse-icon {
+    animation: iconBounce 1s infinite alternate;
+}
+
+@keyframes iconBounce {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.15); }
+}
+
+.alarm-med-image-container {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    background: #f8fafc;
+    border: 3px solid #e2e8f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.alarm-med-image {
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
+}
+
+.alarm-details {
+    margin-bottom: 2rem;
+}
+
+.alarm-med-name {
+    font-size: 1.8rem;
+    color: var(--gray-800);
+    margin-bottom: 0.5rem;
+}
+
+.alarm-dosage {
+    font-size: 1.1rem;
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    background: rgba(234, 101, 72, 0.1);
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 50px;
+}
+
+.alarm-time {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: var(--gray-600);
+    margin-top: 0.5rem;
+}
+
+.alarm-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.btn-take-now {
+    width: 100%;
+    justify-content: center;
+    font-size: 1.1rem;
+    padding: 1rem;
+    background: var(--success) !important;
+}
+
+.btn-take-now:hover {
+    background: #15803d !important;
+}
+
+.btn-snooze {
+    width: 100%;
+    justify-content: center;
+    color: var(--gray-600);
+}

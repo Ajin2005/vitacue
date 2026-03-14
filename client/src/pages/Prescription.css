@@ -1,0 +1,358 @@
+.prescription-page {
+    padding: 0;
+}
+
+.scan-section {
+    margin-bottom: 1.5rem;
+}
+
+.upload-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+    border: 2px dashed var(--gray-200);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    background: var(--gray-50);
+}
+
+.upload-icon {
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.upload-area h3 {
+    color: var(--gray-700);
+    margin-bottom: 0.5rem;
+}
+
+.upload-area p {
+    color: var(--gray-400);
+    font-size: 0.9rem;
+}
+
+.ocr-loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem;
+}
+
+.warnings-section {
+    margin-bottom: 1.5rem;
+}
+
+.warnings-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--gray-700);
+}
+
+/* ── OCR Summary Panel ── */
+.ocr-summary {
+    background: linear-gradient(135deg, #f0f9ff, #e0f7fa);
+    border: 1.5px solid var(--primary-light);
+    border-radius: var(--radius-xl);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow-md);
+}
+
+.ocr-summary-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(14, 165, 233, 0.2);
+}
+
+.summary-icon-ok {
+    font-size: 2rem;
+    color: var(--success);
+    flex-shrink: 0;
+}
+
+.ocr-summary-header h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin: 0;
+}
+
+.ocr-summary-header p {
+    color: var(--gray-500);
+    font-size: 0.875rem;
+    margin: 0;
+}
+
+.summary-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.summary-med-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-100);
+    transition: var(--transition);
+}
+
+.summary-med-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+.summary-med-icon {
+    font-size: 2.2rem;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.summary-med-details {
+    flex: 1;
+}
+
+.summary-med-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin: 0 0 0.6rem 0;
+}
+
+.summary-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.meta-dosage {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.meta-freq {
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.meta-days {
+    background: #fdf4ff;
+    color: #7e22ce;
+}
+
+.summary-instructions {
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    margin: 0.4rem 0 0.25rem;
+}
+
+.summary-times {
+    font-size: 0.85rem;
+    color: var(--primary-dark);
+    font-weight: 500;
+    margin: 0;
+}
+
+
+
+.medicine-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.medicine-entry {
+    margin-bottom: 0;
+}
+
+.medicine-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.medicine-header h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gray-700);
+}
+
+.slot-times-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.slot-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    transition: all 0.3s ease;
+}
+
+.slot-item.active {
+    border-color: var(--primary);
+    background: linear-gradient(135deg, var(--white), rgba(14, 165, 233, 0.05));
+    box-shadow: var(--shadow-sm);
+}
+
+.slot-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.6rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--gray-200);
+    background: var(--gray-50);
+    color: var(--gray-600);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.slot-toggle.on {
+    background: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+}
+
+.slot-time-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    width: 100%;
+}
+
+.time-preview-text {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: rgba(234, 101, 72, 0.08);
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    border: 1px solid rgba(234, 101, 72, 0.15);
+}
+
+.slot-time-input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-weight: 500;
+    text-align: center;
+    color: var(--gray-700);
+    transition: border-color 0.2s;
+}
+
+.slot-time-input:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-top: 1rem;
+    border-top: 1px solid var(--gray-100);
+}
+
+.form-actions .btn-primary {
+    margin-left: auto;
+}
+
+/* ── Scheduled Times Picker ── */
+.scheduled-times-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.scheduled-time-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    background: #f8fafc;
+    padding: 0.6rem;
+    border-radius: var(--radius);
+}
+
+.slot-time-input {
+    padding: 0.5rem 0.75rem;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--gray-700);
+    background: var(--white);
+    transition: var(--transition);
+    width: 140px;
+}
+
+.slot-time-input:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(234, 101, 72, 0.12);
+}
+
+@media (max-width: 768px) {
+
+    .form-row,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .btn-primary {
+        margin-left: 0;
+    }
+}
